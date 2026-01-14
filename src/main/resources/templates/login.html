@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Feedback | Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="login-container">
+
+    <!-- App Intro -->
+    <div class="intro-box">
+        <h1>🍽️ FoodFeedback</h1>
+        <p>
+            Welcome to FoodFeedback.<br>
+            Share your food experience and help us improve every meal.
+        </p>
+    </div>
+
+    <!-- Login Box -->
+    <div class="login-box">
+        <h2>Welcome Back 👋</h2>
+        <p>Please login to continue</p>
+
+        <form action="/login" method="post">
+
+            <input type="text" name="username" placeholder="Username" required>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="error">[[${error}]]</p>
+
+        <p class="register-link">
+            New user? <a href="/register">Register here</a>
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

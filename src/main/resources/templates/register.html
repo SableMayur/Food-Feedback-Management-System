@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Feedback | Register</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+<div class="register-container">
+
+    <!-- Welcome -->
+    <div class="intro-box">
+        <h1>🍽️ Food Feedback</h1>
+        <p>
+            Create your account and start sharing<br>
+            your food experience with us.
+        </p>
+    </div>
+
+    <!-- Register Box -->
+    <div class="register-box">
+        <h2>Create Account ✨</h2>
+        <p>Please fill the details below</p>
+
+        <form action="/register" method="post">
+
+            <input type="text" name="username" placeholder="Username" required>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <select name="role" required>
+                <option value="">Select Role</option>
+                <option value="STUDENT">Student</option>
+                <option value="ADMIN">Admin</option>
+            </select>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="login-link">
+            Already have an account? <a href="/login">Login</a>
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>
+

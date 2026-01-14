@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">Food Feedback</div>
+
+    <ul class="nav-links">
+        <li><a href="/dashboard">Home</a></li>
+        <li><a href="/feedback">Feedback</a></li>
+
+        <!-- Admin link only for ADMIN role -->
+        <li th:if="${session.loggedUser.role == 'ADMIN'}">
+            <a href="/admin">Admin</a>
+        </li>
+
+        <!-- Profile dropdown -->
+        <li class="profile-menu">
+             <a href="/profile" class= "">👤 Profile</a>
+            
+        </li>
+    </ul>
+</nav>
+
+<!-- Profile Section -->
+<div class="profile-container">
+
+    <div class="profile-card">
+        <div class="avatar">👤</div>
+
+        <h2>My Profile</h2>
+
+        <div class="info">
+            <p><span>Username</span>
+                <strong th:text="${user.username}"></strong>
+            </p>
+
+            <p><span>Role</span>
+                <strong th:text="${user.role}"></strong>
+            </p>
+        </div>
+
+        <div class="actions">
+            <a href="/dashboard" class="btn secondary">⬅ Back to Dashboard</a>
+            <a href="/logout" class="btn danger">🚪 Logout</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

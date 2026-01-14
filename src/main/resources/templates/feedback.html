@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Feedback</title>
+    <link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">Food Feedback</div>
+
+    <ul class="nav-links">
+        <li><a href="/dashboard">Home</a></li>
+        <li><a href="/feedback">Feedback</a></li>
+
+        <!-- Admin link only for ADMIN role -->
+        <li th:if="${session.loggedUser.role == 'ADMIN'}">
+            <a href="/admin">Admin</a>
+        </li>
+
+        <!-- Profile dropdown -->
+        <li class="profile-menu">
+             <a href="/profile" class= "">👤 Profile</a>
+            
+        </li>
+    </ul>
+</nav>
+
+<!-- Feedback Form -->
+<div class="container">
+    <div class="feedback-box">
+        <h2>Food Feedback 🍽️</h2>
+        <p>Your feedback helps us improve.</p>
+
+        <form action="/feedback" method="post">
+
+            <label>Meal Type</label>
+            <select name="mealType" required>
+                <option value="">Select meal</option>
+                <option>Breakfast</option>
+                <option>Lunch</option>
+                <option>Dinner</option>
+            </select>
+
+            <label>Rating (1 to 5)</label>
+            <input type="number" name="rating" min="1" max="5" required>
+
+            <label>Comment</label>
+            <textarea name="comment" placeholder="Write your feedback..."></textarea>
+
+            <button type="submit">Submit Feedback</button>
+        </form>
+
+        <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

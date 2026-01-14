@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">Food Feedback</div>
+
+    <ul class="nav-links">
+        <li><a href="/dashboard">Home</a></li>
+        <li><a href="/feedback">Feedback</a></li>
+
+        <!-- Admin link only for ADMIN role -->
+        <li th:if="${session.loggedUser.role == 'ADMIN'}">
+            <a href="/admin">Admin</a>
+        </li>
+
+        <!-- Profile dropdown -->
+        <li class="profile-menu">
+             <a href="/profile" class= "">👤 Profile</a>
+            
+        </li>
+    </ul>
+</nav>
+
+<!-- Admin Content -->
+<div class="container">
+
+    <div class="header">
+        <h2>Admin Dashboard 🛠</h2>
+        <p>Manage and review user feedback</p>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Meal</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                    <th>Date&Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="f : ${feedbacks}">
+                    <td th:text="${f.username}"></td>
+                    <td th:text="${f.mealType}"></td>
+                    <td>
+                        <span class="rating" th:text="${f.rating}"></span>/5
+                    </td>
+                    <td th:text="${f.comment}"></td>
+                   <td th:text="${#temporals.format(f.createdAt, 'dd-MM-yyyy HH:mm')}"></td>
+
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="back">
+        <a href="/dashboard">← Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

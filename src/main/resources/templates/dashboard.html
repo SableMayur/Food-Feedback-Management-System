@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <!-- IMPORTANT: use /css/ path -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="logo">🍽️ Food Feedback</div>
+
+    <ul class="nav-links">
+        <li><a href="/dashboard">Home</a></li>
+        <li><a href="/feedback">Feedback</a></li>
+
+        <!-- Admin link only for ADMIN role -->
+        <li th:if="${session.loggedUser.role == 'ADMIN'}">
+            <a href="/admin">Admin</a>
+        </li>
+
+        <!-- Profile dropdown -->
+        <li class="profile-menu">
+             <a href="/profile" class= "">👤 Profile</a>
+            
+        </li>
+    </ul>
+</nav>
+
+<!-- ================= DASHBOARD ================= -->
+<div class="dashboard">
+
+    <!-- Welcome Section -->
+    <section class="welcome">
+        <h2>
+            Welcome back,
+            <span th:text="${session.loggedUser.username}"></span> 👋
+        </h2>
+        <p>Glad to see you again. Let’s get things done.</p>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+
+        <!-- (dynamic for now, can be dynamic later) -->
+        <div class="stat-card">
+    <h3 th:text="${feedbackCount}"></h3>
+    <p>Feedback Given</p>
+</div>
+
+
+       <!--  <div class="stat-card">
+            <h3>3</h3>
+            <p>Pending Tasks</p>
+        </div>  -->
+
+        <!-- Dynamic role -->
+        <div class="stat-card">
+            <h3 th:text="${session.loggedUser.role}"></h3>
+            <p>Account Role</p>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="actions">
+        <a href="/feedback" class="action-card">➕ Give Feedback</a>
+
+        <!-- Admin action only for ADMIN -->
+        <a href="/admin"
+           class="action-card"
+           th:if="${session.loggedUser.role == 'ADMIN'}">
+            🛠 Admin Dashboard
+        </a>
+
+        <a href="/profile" class="action-card">👤 Profile</a>
+    </section>
+
+    <!-- Recent Activity (static for now) -->
+    <section class="activity">
+        <h3>Recent Activity</h3>
+        <ul>
+            <li>You logged in today</li>
+            <li>Feedback submitted recently</li>
+            <li>Profile updated</li>
+        </ul>
+    </section>
+
+</div>
+
+</body>
+</html>
